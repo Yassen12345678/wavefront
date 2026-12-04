@@ -13,7 +13,7 @@ The core algorithm is implemented from scratch (custom FIFO queue + BFS wave pro
 ## Repository Structure
 
 ```text
-wavefront-planner/
+wavefront/
 ├── planner.py        # Core from-scratch Wavefront algorithm (Queue, BFS, path extraction)
 ├── visualize.py      # .mat loader and matplotlib visualizations (path + value heatmap)
 ├── tests.py          # Verification against the 14x20 sample map, edge cases, and stress tests
