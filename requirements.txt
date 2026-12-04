@@ -1,0 +1,4 @@
+# Used strictly for loading maze.mat and plotting (NOT inside planner.py)
+scipy
+matplotlib
+numpy
