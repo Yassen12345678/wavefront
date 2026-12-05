@@ -98,17 +98,55 @@ def propagate_wave(map_grid):
 # ======================================================================
 
 def extract_trajectory(value_map, start_r, start_c):
-    # TODO (Member 2):
-    # 1. Return [] if start is out of bounds or value_map[start_r][start_c] < 2
-    # 2. Loop until current cell == 2: check DIRECTIONS in order, pick strict min >= 2
-    # 3. Return list of 0-indexed [r, c] steps from start to goal
-    raise NotImplementedError
+    rows = len(value_map)
+    if rows == 0:
+        return []
+
+    cols = len(value_map[0])
+    if start_r < 0 or start_r >= rows or start_c < 0 or start_c >= cols:
+        return []
+    if value_map[start_r][start_c] < 2:
+        return []
+
+    trajectory = [[start_r, start_c]]
+    current_r, current_c = start_r, start_c
+
+    while value_map[current_r][current_c] != 2:
+        current_value = value_map[current_r][current_c]
+        best_value = current_value
+        next_cell = None
+
+        for dr, dc in DIRECTIONS:
+            neighbor_r = current_r + dr
+            neighbor_c = current_c + dc
+
+            if neighbor_r < 0 or neighbor_r >= rows:
+                continue
+            if neighbor_c < 0 or neighbor_c >= cols:
+                continue
+
+            neighbor_value = value_map[neighbor_r][neighbor_c]
+            if 2 <= neighbor_value < best_value:
+                best_value = neighbor_value
+                next_cell = (neighbor_r, neighbor_c)
+
+        if next_cell is None:
+            return []
+
+        current_r, current_c = next_cell
+        trajectory.append([current_r, current_c])
+
+    return trajectory
 
 
 def planner(map_grid, start_row, start_column):
-    # TODO (Member 2):
-    # 1. value_map = propagate_wave(map_grid)
-    # 2. Convert 1-indexed (start_row, start_column) -> 0-indexed
-    # 3. Call extract_trajectory(...) and convert path back to 1-indexed [r, c]
-    # 4. Return value_map, trajectory
-    raise NotImplementedError
+    value_map = propagate_wave(map_grid)
+    if value_map is None:
+        raise ValueError("map_grid must contain a goal cell (2)")
+
+    start_r = start_row - 1
+    start_c = start_column - 1
+    zero_indexed_trajectory = extract_trajectory(value_map, start_r, start_c)
+    trajectory = [[row + 1, col + 1] for row, col in zero_indexed_trajectory]
+
+    return value_map, trajectory
